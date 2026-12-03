@@ -1,0 +1,52 @@
+name: RahaKamhajm
+options:
+  bundleIdPrefix: ir.rasta
+  deploymentTarget: { iOS: "16.0" }
+  createIntermediateGroups: true
+targets:
+  RahaKamhajm:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_NAME: RahaKamhajm
+        PRODUCT_BUNDLE_IDENTIFIER: ir.rasta.kamhajm
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: 5.9
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_BITCODE: NO
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Sources/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: کم‌حجم
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fa
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts: [vazirmatn_regular.ttf, vazirmatn_bold.ttf]
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: برای ذخیرهٔ عکس و ویدیوی کم‌حجم‌شده در گالری.
+  RahaKamhajmUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: RahaKamhajm
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: ir.rasta.kamhajm.uitests
+        TEST_TARGET_NAME: RahaKamhajm
+schemes:
+  RahaKamhajm:
+    build:
+      targets: { RahaKamhajm: all }
+    run: { config: Release }
+    test:
+      config: Release
+      targets: [RahaKamhajmUITests]
