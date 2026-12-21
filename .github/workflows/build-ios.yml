@@ -1,0 +1,54 @@
+name: build-ios
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode و xcodegen
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+
+      - name: تست‌ها (PolCryptoTests و بقیه) روی simulator
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available iPhone | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1)
+          echo "simulator: $UDID"
+          xcodebuild test -project Pol.xcodeproj -scheme Pol \
+            -destination "id=$UDID" -derivedDataPath build/test \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee test.log | grep -E "error:|Test Case|Test Suite|Executed|TEST (SUCCEEDED|FAILED)|BUILD" || true
+          grep -q "TEST SUCCEEDED" test.log
+
+      - name: بیلدِ unsigned برای دستگاه
+        run: |
+          set -o pipefail
+          xcodebuild build -project Pol.xcodeproj -scheme Pol -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee build.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: ساخت IPA
+        run: |
+          APP=$(find build/device/Build/Products -name "Pol.app" -maxdepth 3 | head -1)
+          echo "app: $APP"
+          rm -rf out && mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          (cd out && zip -qry Pol-unsigned.ipa Payload)
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pol-ios
+          path: |
+            out/Pol-unsigned.ipa
+            test.log
+            build.log
