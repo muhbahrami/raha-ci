@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- فقط با حسابِ توسعه‌دهنده و تأییدِ اپل؛ در بیلدِ پیش‌فرض فعال نیست -->
+	<key>com.apple.developer.calling-app</key>
+	<true/>
+	<key>com.apple.developer.messaging-app</key>
+	<true/>
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+	<!-- iOS 18.2+: Default Calling/Messaging App با دو کلیدِ اول؛ نیازمندِ تأییدِ اپل -->
+	<!-- پوشِ VoIP (فصل ۱۰.۲ گزینهٔ ۱): -->
+	<!-- <key>aps-environment</key><string>production</string> -->
+</dict>
+</plist>

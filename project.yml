@@ -1,0 +1,72 @@
+name: Pol
+options:
+  bundleIdPrefix: ir.rahadata
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  Pol:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/Core
+      - Sources/App
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: پل
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes: [bluetooth-central, audio, voip, location]
+        NSBluetoothAlwaysUsageDescription: برای اتصال به گوشی میزبان از طریق بلوتوث
+        NSCameraUsageDescription: برای اسکن QR جفت‌شدن با گوشی میزبان
+        NSMicrophoneUsageDescription: برای صحبت در تماس‌هایی که از گوشی میزبان می‌گیری
+        NSContactsUsageDescription: برای نمایش نام مخاطبین در تماس‌ها و پیامک‌ها
+        NSLocationAlwaysAndWhenInUseUsageDescription: برای زنده نگه داشتن اتصال به گوشی میزبان در پس‌زمینه (موقعیت ذخیره یا ارسال نمی‌شود)
+        NSLocationWhenInUseUsageDescription: برای زنده نگه داشتن اتصال به گوشی میزبان
+        NSLocalNetworkUsageDescription: برای اتصال به گوشی میزبان روی هات‌اسپات یا وای‌فای مشترک
+        NSBonjourServices: [_pol._tcp]
+        NSUserActivityTypes: [INStartCallIntent, INSendMessageIntent]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ir.rahadata.pol
+        PRODUCT_NAME: Pol
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Pol.entitlements
+        INFOPLIST_FILE: Sources/App/Info.plist
+  PolTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/PolTests
+      - Sources/Core
+      - path: docs/PROTOCOL-VECTORS.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ir.rahadata.pol.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
+schemes:
+  Pol:
+    build:
+      targets:
+        Pol: all
+    test:
+      targets:
+        - PolTests

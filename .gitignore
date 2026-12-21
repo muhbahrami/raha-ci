@@ -1,0 +1,8 @@
+Pol.xcodeproj/
+build/
+DerivedData/
+ci-out/
+*.ipa
+.DS_Store
+
+.claude/
